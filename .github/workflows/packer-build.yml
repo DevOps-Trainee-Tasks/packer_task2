@@ -1,0 +1,44 @@
+name: Packer Build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - bastion/**
+      - llm/**
+      - .github/workflows/packer-build.yml
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      PKR_VAR_alert_email: ${{ vars.ALERT_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: hashicorp/setup-packer@v3
+        with:
+          version: 1.16.2
+      - uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Build changed images
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          for dir in bastion llm; do
+            if ! git diff --quiet "$BASE" "$GITHUB_SHA" -- "$dir/"; then
+              cd "$dir"
+              packer init .
+              packer validate .
+              packer build .
+              cd ..
+            fi
+          done
