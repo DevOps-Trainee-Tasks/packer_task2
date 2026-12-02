@@ -8,7 +8,7 @@ groups:
       - uid: bg38020xacqo0c
         title: llm-ec2-high-cpu
         annotations:
-          description: "Використання CPU на LLM EC2 перевищує 80% протягом 5 хвилин."
+          description: "CPU usage on the LLM EC2 instance exceeds 80% for 5 minutes."
         condition: C
         data:
           - refId: A
@@ -60,7 +60,7 @@ groups:
       - uid: eg380d2v9iepsf
         title: llm-ec2-high-memory
         annotations:
-          description: "Використання пам'яті на LLM EC2 перевищує 80% протягом 5 хвилин."
+          description: "Memory usage on the LLM EC2 instance exceeds 80% for 5 minutes."
         condition: C
         data:
           - refId: A
@@ -112,7 +112,7 @@ groups:
       - uid: fg380fqji06psd
         title: llm-ec2-low-disk-space
         annotations:
-          description: "На кореневому диску LLM EC2 залишилося менше 20% вільного місця протягом 5 хвилин."
+          description: "Free space on the LLM EC2 root disk stays below 20% for 5 minutes."
         condition: C
         data:
           - refId: A
@@ -169,7 +169,7 @@ groups:
       - uid: bg3blshl54ydcb
         title: alb-4xx
         annotations:
-          description: "ALB згенерував щонайменше одну помилку HTTP 4xx за хвилину."
+          description: "The ALB generates at least one HTTP 4xx error per minute."
         condition: C
         data:
           - refId: A
@@ -262,7 +262,7 @@ groups:
       - uid: cg3blx500ncowd
         title: alb-5xx
         annotations:
-          description: "ALB згенерував щонайменше одну помилку HTTP 5xx за хвилину."
+          description: "The ALB generates at least one HTTP 5xx error per minute."
         condition: C
         data:
           - refId: A
@@ -354,7 +354,7 @@ groups:
       - uid: eg3bm5v65wbnkf
         title: alb-response-time
         annotations:
-          description: "Середній час відповіді цільових інстансів ALB перевищує 2 секунди протягом 5 хвилин."
+          description: "Average ALB target response time exceeds 2 seconds for 5 minutes."
         condition: C
         data:
           - refId: A
